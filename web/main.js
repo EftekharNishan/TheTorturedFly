@@ -1,14 +1,20 @@
 import { createBridgeClient } from './api.js';
 import { createArenaScene } from './scene.js';
 import { createHudController } from './hud.js';
+import { createTortureModeController } from './tortureMode.js';
 
 const canvas = document.getElementById('arena-canvas');
 
 let hud = null;
 let scene = null;
+let lastKnownRunning = false;
+let resumeAfterTorture = false;
 
 const bridge = createBridgeClient({
     onSnapshot(snap) {
+        if (snap && typeof snap.running === 'boolean') {
+            lastKnownRunning = snap.running;
+        }
         if (scene) scene.applySnapshot(snap);
         if (hud) hud.renderSnapshot(snap);
     },
@@ -155,6 +161,22 @@ function setupIntroLoadingScreen() {
 
 const intro = setupIntroLoadingScreen();
 
+const torture = createTortureModeController({
+    onEnter() {
+        resumeAfterTorture = lastKnownRunning;
+        if (scene) scene.setPaused(true);
+        if (lastKnownRunning) {
+            bridge.pause().catch(() => {});
+        }
+    },
+    onExit() {
+        if (scene) scene.setPaused(false);
+        if (resumeAfterTorture) {
+            bridge.play().catch(() => {});
+        }
+    }
+});
+
 window.__flymap = {
     getCameraElevationDeg: () => scene.getCameraElevationDeg(),
     getRenderStats: () => scene.getRenderStats(),
@@ -162,13 +184,22 @@ window.__flymap = {
     setQualityMode: (m) => scene.setQualityMode(m),
     recenter30: () => scene.recenter30(),
     isIntroActive: () => intro.isActive(),
-    getIntroFramesPainted: () => intro.getFramesPainted()
+    getIntroFramesPainted: () => intro.getFramesPainted(),
+    torture: {
+        enter: () => torture.enter(),
+        exit: () => torture.exit(),
+        lash: () => torture.lash(),
+        reset: () => torture.reset(),
+        isActive: () => torture.isActive(),
+        getState: () => torture.getState()
+    }
 };
 
 bridge.startPolling(75);
 
 // Clean client-side teardown on window close
 window.addEventListener('beforeunload', () => {
+    torture.dispose();
     bridge.dispose();
     scene.dispose();
 });

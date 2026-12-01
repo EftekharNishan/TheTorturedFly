@@ -5,7 +5,7 @@ import * as THREE from 'three';
  * Solves hip yaw, upward-arching femur elevation, and downward knee bend so the
  * tarsus plants cleanly onto the exact target contact point with zero allocations.
  */
-function solveTwoBoneInsectLeg(leg, targetX, targetY, targetZ) {
+export function solveTwoBoneInsectLeg(leg, targetX, targetY, targetZ) {
     const dx = targetX - leg.socketX;
     const dy = targetY - leg.socketY;
     const dz = targetZ - leg.socketZ;

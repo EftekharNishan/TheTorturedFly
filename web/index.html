@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,11 +14,13 @@
     }
     </script>
 </head>
+
 <body>
     <!-- Fullscreen Intro Loading Screen (canvas-rendered to suppress browser PiP/enhance overlays) -->
     <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="FlyMAP Loading Screen">
         <canvas id="intro-canvas" class="intro-canvas" aria-hidden="true"></canvas>
-        <video id="intro-video" class="intro-video-source" src="./assets/intro.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+        <video id="intro-video" class="intro-video-source" src="./assets/intro.mp4" autoplay muted playsinline
+            preload="auto" disablepictureinpicture disableremoteplayback></video>
     </div>
 
     <canvas id="arena-canvas" aria-label="30-degree elevated 3D fly simulation arena"></canvas>
@@ -36,24 +39,33 @@
             <span id="hud-preset-name">Free Explore</span>
         </div>
         <div class="quick-actions">
-            <button id="btn-drawer" type="button" class="btn-ghost" aria-expanded="false" aria-controls="telemetry-drawer">
-                <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <button id="btn-drawer" type="button" class="btn-ghost" aria-expanded="false"
+                aria-controls="telemetry-drawer">
+                <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+                    aria-hidden="true">
                     <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
                     <line x1="6" y1="2.5" x2="6" y2="13.5" />
                 </svg>
                 Inspector
             </button>
-            <button id="btn-heatmap" type="button" class="btn-ghost active-toggle" aria-pressed="true" title="Toggle spatial memory heatmap on chamber floor">
+            <button id="btn-heatmap" type="button" class="btn-ghost active-toggle" aria-pressed="true"
+                title="Toggle spatial memory heatmap on chamber floor">
                 Memory Map
             </button>
             <button id="btn-recenter" type="button" class="btn-ghost" title="Lock camera to 30-degree elevated angle">
                 30° Lock
             </button>
-            <button id="btn-follow" type="button" class="btn-ghost" aria-pressed="false" title="Close-up camera tracking the fly wings and legs">
+            <button id="btn-follow" type="button" class="btn-ghost" aria-pressed="false"
+                title="Close-up camera tracking the fly wings and legs">
                 Follow Fly
             </button>
-            <button id="btn-quality" type="button" class="btn-ghost active-toggle" aria-pressed="true" title="Switch graphics quality between High and Eco for modest PCs">
+            <button id="btn-quality" type="button" class="btn-ghost active-toggle" aria-pressed="true"
+                title="Switch graphics quality between High and Eco for modest PCs">
                 High
+            </button>
+            <button id="btn-torture" type="button" class="btn-ghost btn-torture-entry" aria-pressed="false"
+                title="Enter isolated Torture Cell fun mode">
+                Torture
             </button>
         </div>
     </header>
@@ -66,25 +78,33 @@
 
         <!-- Anatomical Drosophila Head & 6-Region Neuropil Schematic (Clickable Lobes + Neural Tracts) -->
         <div class="brain-schematic-wrap">
-            <svg id="brain-svg" viewBox="0 0 280 198" class="brain-svg" role="img" aria-label="Anatomical Drosophila brain schematic">
+            <svg id="brain-svg" viewBox="0 0 280 198" class="brain-svg" role="img"
+                aria-label="Anatomical Drosophila brain schematic">
                 <!-- Arched Drosophila antennae -->
-                <path d="M108,34 C100,14 78,8 56,14" fill="none" stroke="#3b5375" stroke-width="2" stroke-linecap="round" />
-                <path d="M112,35 C106,22 92,18 76,22" fill="none" stroke="#3b5375" stroke-width="1.4" stroke-linecap="round" />
-                <path d="M172,34 C180,14 202,8 224,14" fill="none" stroke="#3b5375" stroke-width="2" stroke-linecap="round" />
-                <path d="M168,35 C174,22 188,18 204,22" fill="none" stroke="#3b5375" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M108,34 C100,14 78,8 56,14" fill="none" stroke="#3b5375" stroke-width="2"
+                    stroke-linecap="round" />
+                <path d="M112,35 C106,22 92,18 76,22" fill="none" stroke="#3b5375" stroke-width="1.4"
+                    stroke-linecap="round" />
+                <path d="M172,34 C180,14 202,8 224,14" fill="none" stroke="#3b5375" stroke-width="2"
+                    stroke-linecap="round" />
+                <path d="M168,35 C174,22 188,18 204,22" fill="none" stroke="#3b5375" stroke-width="1.4"
+                    stroke-linecap="round" />
 
                 <!-- Outer Drosophila head & compound eye contour + ventral proboscis -->
-                <path d="M44,44 C18,60 12,102 32,134 C46,154 74,160 98,162 C104,174 114,190 140,192 C166,190 176,174 182,162 C206,160 234,154 248,134 C268,102 262,60 236,44 C212,28 176,26 140,28 C104,26 68,28 44,44 Z"
-                      fill="#0d1726" stroke="#2c415e" stroke-width="1.5" />
+                <path
+                    d="M44,44 C18,60 12,102 32,134 C46,154 74,160 98,162 C104,174 114,190 140,192 C166,190 176,174 182,162 C206,160 234,154 248,134 C268,102 262,60 236,44 C212,28 176,26 140,28 C104,26 68,28 44,44 Z"
+                    fill="#0d1726" stroke="#2c415e" stroke-width="1.5" />
 
                 <!-- Internal central brain capsule -->
-                <path d="M74,48 C96,34 122,36 140,44 C158,36 184,34 206,48 C220,58 224,124 206,140 C190,152 162,158 140,158 C118,158 90,152 74,140 C56,124 60,58 74,48 Z"
-                      fill="#111d30" stroke="#334b6b" stroke-width="1.3" />
+                <path
+                    d="M74,48 C96,34 122,36 140,44 C158,36 184,34 206,48 C220,58 224,124 206,140 C190,152 162,158 140,158 C118,158 90,152 74,140 C56,124 60,58 74,48 Z"
+                    fill="#111d30" stroke="#334b6b" stroke-width="1.3" />
 
                 <!-- Synaptic neural tracts connecting brain regions -->
                 <g class="neural-tracts" fill="none" stroke="#2a3d59" stroke-width="1.5" stroke-linecap="round">
                     <path class="tract" data-tract="OPTIC_LOBE:GIANT_FIBER_SYSTEM" d="M72,96 C92,104 112,112 132,116" />
-                    <path class="tract" data-tract="OPTIC_LOBE:GIANT_FIBER_SYSTEM" d="M208,96 C188,104 168,112 148,116" />
+                    <path class="tract" data-tract="OPTIC_LOBE:GIANT_FIBER_SYSTEM"
+                        d="M208,96 C188,104 168,112 148,116" />
                     <path class="tract" data-tract="ANTENNAL_LOBE:MUSHROOM_BODY" d="M104,96 C98,82 96,74 102,64" />
                     <path class="tract" data-tract="ANTENNAL_LOBE:MUSHROOM_BODY" d="M176,96 C182,82 184,74 178,64" />
                     <path class="tract" data-tract="MUSHROOM_BODY:CENTRAL_COMPLEX" d="M118,62 C124,68 128,72 134,76" />
@@ -94,47 +114,61 @@
 
                 <!-- 1. Optic Lobes (3-layer curved lamina / medulla / lobula slices) -->
                 <g class="lobe" data-region="OPTIC_LOBE" tabindex="0" role="button" aria-label="Optic Lobe">
-                    <path d="M40,62 C26,76 26,118 42,134 C50,140 58,136 56,124 C50,108 50,84 56,68 C58,58 48,56 40,62 Z" />
-                    <path d="M56,64 C48,80 48,114 56,130 C62,136 68,132 68,120 C64,104 64,86 68,72 C68,62 62,58 56,64 Z" />
-                    <path d="M68,70 C64,84 64,108 68,122 C74,126 78,120 78,108 C78,94 78,82 76,72 C74,66 70,66 68,70 Z" />
-                    <path d="M240,62 C254,76 254,118 238,134 C230,140 222,136 224,124 C230,108 230,84 224,68 C222,58 232,56 240,62 Z" />
-                    <path d="M224,64 C232,80 232,114 224,130 C218,136 212,132 212,120 C216,104 216,86 212,72 C212,62 218,58 224,64 Z" />
-                    <path d="M212,70 C216,84 216,108 212,122 C206,126 202,120 202,108 C202,94 202,82 204,72 C206,66 210,66 212,70 Z" />
+                    <path
+                        d="M40,62 C26,76 26,118 42,134 C50,140 58,136 56,124 C50,108 50,84 56,68 C58,58 48,56 40,62 Z" />
+                    <path
+                        d="M56,64 C48,80 48,114 56,130 C62,136 68,132 68,120 C64,104 64,86 68,72 C68,62 62,58 56,64 Z" />
+                    <path
+                        d="M68,70 C64,84 64,108 68,122 C74,126 78,120 78,108 C78,94 78,82 76,72 C74,66 70,66 68,70 Z" />
+                    <path
+                        d="M240,62 C254,76 254,118 238,134 C230,140 222,136 224,124 C230,108 230,84 224,68 C222,58 232,56 240,62 Z" />
+                    <path
+                        d="M224,64 C232,80 232,114 224,130 C218,136 212,132 212,120 C216,104 216,86 212,72 C212,62 218,58 224,64 Z" />
+                    <path
+                        d="M212,70 C216,84 216,108 212,122 C206,126 202,120 202,108 C202,94 202,82 204,72 C206,66 210,66 212,70 Z" />
                     <text x="53" y="102" text-anchor="middle">OL</text>
                     <text x="227" y="102" text-anchor="middle">OL</text>
                 </g>
 
                 <!-- 2. Mushroom Bodies (dorsal calyx + hooked alpha/beta lobes) -->
                 <g class="lobe" data-region="MUSHROOM_BODY" tabindex="0" role="button" aria-label="Mushroom Body">
-                    <path d="M84,54 C88,38 112,38 122,46 C126,50 126,62 118,64 C112,65 110,58 104,55 C96,52 88,60 84,54 Z" />
-                    <path d="M196,54 C192,38 168,38 158,46 C154,50 154,62 162,64 C168,65 170,58 176,55 C184,52 192,60 196,54 Z" />
+                    <path
+                        d="M84,54 C88,38 112,38 122,46 C126,50 126,62 118,64 C112,65 110,58 104,55 C96,52 88,60 84,54 Z" />
+                    <path
+                        d="M196,54 C192,38 168,38 158,46 C154,50 154,62 162,64 C168,65 170,58 176,55 C184,52 192,60 196,54 Z" />
                     <text x="105" y="53" text-anchor="middle">MB</text>
                     <text x="175" y="53" text-anchor="middle">MB</text>
                 </g>
 
                 <!-- 3. Central Complex (fan-shaped / ellipsoid central body) -->
                 <g class="lobe" data-region="CENTRAL_COMPLEX" tabindex="0" role="button" aria-label="Central Complex">
-                    <path d="M122,74 C132,70 148,70 158,74 C162,80 160,92 152,95 C144,98 136,98 128,95 C120,92 118,80 122,74 Z" />
+                    <path
+                        d="M122,74 C132,70 148,70 158,74 C162,80 160,92 152,95 C144,98 136,98 128,95 C120,92 118,80 122,74 Z" />
                     <text x="140" y="87" text-anchor="middle">CX</text>
                 </g>
 
                 <!-- 4. Antennal Lobes (paired glomerular clusters) -->
                 <g class="lobe" data-region="ANTENNAL_LOBE" tabindex="0" role="button" aria-label="Antennal Lobe">
-                    <path d="M92,94 C96,86 108,86 113,94 C118,100 118,112 110,117 C102,122 92,118 89,110 C86,104 88,98 92,94 Z" />
-                    <path d="M188,94 C184,86 172,86 167,94 C162,100 162,112 170,117 C178,122 188,118 191,110 C194,104 192,98 188,94 Z" />
+                    <path
+                        d="M92,94 C96,86 108,86 113,94 C118,100 118,112 110,117 C102,122 92,118 89,110 C86,104 88,98 92,94 Z" />
+                    <path
+                        d="M188,94 C184,86 172,86 167,94 C162,100 162,112 170,117 C178,122 188,118 191,110 C194,104 192,98 188,94 Z" />
                     <text x="103" y="107" text-anchor="middle">AL</text>
                     <text x="177" y="107" text-anchor="middle">AL</text>
                 </g>
 
                 <!-- 5. Giant Fiber System (central descending escape tract) -->
-                <g class="lobe" data-region="GIANT_FIBER_SYSTEM" tabindex="0" role="button" aria-label="Giant Fiber System">
+                <g class="lobe" data-region="GIANT_FIBER_SYSTEM" tabindex="0" role="button"
+                    aria-label="Giant Fiber System">
                     <polygon points="140,102 154,114 140,127 126,114" />
                     <text x="140" y="118" text-anchor="middle">GF</text>
                 </g>
 
                 <!-- 6. Subesophageal Zone (paired ventral gnathal lobes) -->
-                <g class="lobe" data-region="SUBESOPHAGEAL_ZONE" tabindex="0" role="button" aria-label="Subesophageal Zone">
-                    <path d="M110,136 C118,131 134,132 140,136 C146,132 162,131 170,136 C174,142 172,152 162,155 C150,158 130,158 118,155 C108,152 106,142 110,136 Z" />
+                <g class="lobe" data-region="SUBESOPHAGEAL_ZONE" tabindex="0" role="button"
+                    aria-label="Subesophageal Zone">
+                    <path
+                        d="M110,136 C118,131 134,132 140,136 C146,132 162,131 170,136 C174,142 172,152 162,155 C150,158 130,158 118,155 C108,152 106,142 110,136 Z" />
                     <text x="140" y="149" text-anchor="middle">SEZ</text>
                 </g>
             </svg>
@@ -144,7 +178,8 @@
         <div id="lobe-pin-card" class="lobe-pin-card" hidden>
             <div class="lobe-pin-head">
                 <strong id="lobe-pin-title">Optic Lobe</strong>
-                <button id="btn-lobe-pin-close" type="button" class="btn-tiny" aria-label="Close lobe inspection">x</button>
+                <button id="btn-lobe-pin-close" type="button" class="btn-tiny"
+                    aria-label="Close lobe inspection">x</button>
             </div>
             <div id="lobe-pin-body" class="lobe-pin-body"></div>
         </div>
@@ -155,9 +190,11 @@
         <div class="brain-task-block">
             <div class="label-row">
                 <span class="field-label">Live Research Summary</span>
-                <button id="btn-hold-summary" type="button" class="btn-tiny" aria-pressed="false" title="Pause summary text updates while reading">Hold</button>
+                <button id="btn-hold-summary" type="button" class="btn-tiny" aria-pressed="false"
+                    title="Pause summary text updates while reading">Hold</button>
             </div>
-            <p id="research-summary" class="research-summary">Chamber initialized at origin (16, 16). The fly is exploring around the Water Glass, Water Jug, and Nectar Dish.</p>
+            <p id="research-summary" class="research-summary">Chamber initialized at origin (16, 16). The fly is
+                exploring around the Water Glass, Water Jug, and Nectar Dish.</p>
         </div>
 
         <!-- 60-Tick Rolling Brain-Activity Timeline -->
@@ -190,7 +227,8 @@
         <div class="drawer-header">
             <h2>Algorithms &amp; Research Inspector</h2>
             <button id="btn-drawer-close" type="button" class="btn-icon" aria-label="Close Inspector">
-                <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"
+                    aria-hidden="true">
                     <line x1="4" y1="4" x2="12" y2="12" />
                     <line x1="12" y1="4" x2="4" y2="12" />
                 </svg>
@@ -216,7 +254,8 @@
                     <button id="btn-bst-search" type="button" class="btn-sm">Search</button>
                     <button id="btn-bst-delete" type="button" class="btn-sm btn-danger-ghost">Delete</button>
                 </div>
-                <div id="bst-search-out" class="tool-output num">Shift+Click any red AVOID mark on floor or use Delete.</div>
+                <div id="bst-search-out" class="tool-output num">Shift+Click any red AVOID mark on floor or use Delete.
+                </div>
             </div>
 
             <!-- 2. SensoryPriorityQueue -->
@@ -293,7 +332,8 @@
                 </svg>
                 <span id="lbl-play">Play</span>
             </button>
-            <button id="btn-step" type="button" class="btn-secondary" title="Advance exactly 1 simulation tick">Step</button>
+            <button id="btn-step" type="button" class="btn-secondary"
+                title="Advance exactly 1 simulation tick">Step</button>
             <div class="speed-group" role="group" aria-label="Simulation Speed">
                 <button type="button" class="btn-speed" data-speed="0.5">0.5x</button>
                 <button type="button" class="btn-speed active" data-speed="1">1x</button>
@@ -311,23 +351,105 @@
                 <option value="LIGHT_FLASH">Light Flash (55)</option>
                 <option value="ODOR_PLUME">Odor Plume (35)</option>
             </select>
-            <button id="btn-trigger-stim" type="button" class="btn-secondary" title="Drop selected stimulus near fly or click anywhere on floor">Trigger</button>
-            <button id="btn-clear-cues" type="button" class="btn-secondary" title="Remove all live predators/odors without resetting SpatialBST">Clear Cues (0)</button>
-            <button id="btn-clear-fear" type="button" class="btn-danger-ghost" title="Erase all remembered DANGER_MEMORY locations via SpatialBST.delete()">Clear Fear (0)</button>
+            <button id="btn-trigger-stim" type="button" class="btn-secondary"
+                title="Drop selected stimulus near fly or click anywhere on floor">Trigger</button>
+            <button id="btn-clear-cues" type="button" class="btn-secondary"
+                title="Remove all live predators/odors without resetting SpatialBST">Clear Cues (0)</button>
+            <button id="btn-clear-fear" type="button" class="btn-danger-ghost"
+                title="Erase all remembered DANGER_MEMORY locations via SpatialBST.delete()">Clear Fear (0)</button>
         </div>
 
         <div class="dock-divider"></div>
 
         <div class="dock-group preset-group" role="group" aria-label="Reproducible Demo Presets">
-            <button type="button" class="btn-preset" data-preset="THREAT_PREEMPTION" title="Reset and run escalating threat preemption cascade">Preset 1: Threat</button>
-            <button type="button" class="btn-preset" data-preset="SPATIAL_MAPPING_SWEEP" title="Reset and run structured spatial BST sweep">Preset 2: Sweep</button>
-            <button type="button" class="btn-preset" data-preset="SENSORY_OVERLOAD_BURST" title="Reset and run 6-cue overload burst and ring wrap">Preset 3: Overload</button>
-            <button id="btn-reset" type="button" class="btn-reset" title="Reset all 3 DSA structures, AI drives, and fly position">Reset</button>
+            <button type="button" class="btn-preset" data-preset="THREAT_PREEMPTION"
+                title="Reset and run escalating threat preemption cascade">Preset 1: Threat</button>
+            <button type="button" class="btn-preset" data-preset="SPATIAL_MAPPING_SWEEP"
+                title="Reset and run structured spatial BST sweep">Preset 2: Sweep</button>
+            <button type="button" class="btn-preset" data-preset="SENSORY_OVERLOAD_BURST"
+                title="Reset and run 6-cue overload burst and ring wrap">Preset 3: Overload</button>
+            <button id="btn-reset" type="button" class="btn-reset"
+                title="Reset all 3 DSA structures, AI drives, and fly position">Reset</button>
         </div>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+    <!-- Self-Contained Isolated Torture Mode Stage (hidden until entered; zero core simulation bleed) -->
+    <section id="torture-stage" class="torture-stage" aria-label="Torture Mode 3D Cell" hidden>
+        <canvas id="torture-canvas" class="torture-canvas"
+            aria-label="3D torture cell with seated typing fly and whip"></canvas>
+
+        <div class="torture-top-left">
+            <div class="torture-brand-row">
+                <span class="torture-badge">Torture Cell</span>
+                <span class="torture-sub">Seated Fly Workstation</span>
+            </div>
+            <div class="torture-top-actions">
+                <button id="btn-torture-exit" type="button" class="torture-btn-ghost">Exit to Simulation</button>
+                <button id="btn-torture-next" type="button" class="torture-btn-ghost">Build Next</button>
+                <button id="btn-torture-mute" type="button" class="torture-btn-ghost" aria-pressed="false">Sound:
+                    On</button>
+            </div>
+        </div>
+
+        <div class="torture-top-right">
+            <div class="torture-meter-row">
+                <span class="torture-meter-label">Typing Pace</span>
+                <strong id="torture-speed-mult" class="num">1.0x</strong>
+            </div>
+            <div class="torture-speed-track" aria-hidden="true">
+                <div id="torture-speed-fill" class="torture-speed-fill"></div>
+            </div>
+            <div id="torture-wpm-badge" class="torture-speed-pill num">48 WPM</div>
+        </div>
+
+        <div class="torture-dock" role="region" aria-label="Fly Command Prompt and Whip Controls">
+            <input id="torture-prompt-input" type="text" class="torture-prompt-input" maxlength="160"
+                placeholder="Tell the fly what website to build (e.g. portfolio, blog, resume, shop)..."
+                aria-label="Website command prompt for the fly" />
+            <button id="btn-torture-apply" type="button" class="torture-btn-ghost">Set Task</button>
+            <button id="btn-torture-view" type="button" class="torture-btn-view" hidden>View Site</button>
+        </div>
+
+        <!-- Generated Static Website Output Modal -->
+        <div id="torture-site-modal" class="torture-site-modal" role="dialog" aria-modal="true"
+            aria-label="Generated Fly Static Website" hidden>
+            <div class="torture-site-dialog">
+                <div class="torture-site-header">
+                    <div>
+                        <h2 class="torture-site-title">Fruit Fly - Generated Static Website</h2>
+                        <p class="torture-site-sub">Self-contained offline HTML rendered in an isolated preview.</p>
+                    </div>
+                    <button id="btn-site-close" type="button" class="torture-btn-ghost"
+                        aria-label="Close modal">Close</button>
+                </div>
+
+                <div class="torture-site-toolbar">
+                    <div class="torture-site-tabs">
+                        <button id="btn-site-tab-preview" type="button" class="torture-tab is-active">Live
+                            Preview</button>
+                        <button id="btn-site-tab-code" type="button" class="torture-tab">HTML Source</button>
+                    </div>
+                    <div class="torture-site-actions">
+                        <span id="torture-modal-status" class="torture-modal-status" aria-live="polite"></span>
+                        <button id="btn-site-copy" type="button" class="torture-btn-ghost">Copy HTML</button>
+                        <button id="btn-site-download" type="button" class="torture-btn-ghost">Download .html</button>
+                        <button id="btn-site-open" type="button" class="torture-btn-ghost">Open Tab</button>
+                        <button id="btn-site-next" type="button" class="torture-btn-next">Build Next</button>
+                    </div>
+                </div>
+
+                <div class="torture-site-body">
+                    <iframe id="torture-site-preview" class="torture-site-preview"
+                        title="Generated Fly Static Website Preview" sandbox=""></iframe>
+                    <pre id="torture-site-code" class="torture-site-code" hidden></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <script type="module" src="./main.js"></script>
 </body>
+
 </html>

@@ -1337,8 +1337,18 @@ export function createArenaScene(canvas, { onFloorClick, onDangerCellShiftClick 
     let frameCount = 0;
     let fpsAccum = 0;
     let currentFps = 60;
+    let paused = false;
+
+    function setPaused(value) {
+        paused = Boolean(value);
+        controls.enabled = !paused;
+        if (!paused) {
+            timer.update();
+        }
+    }
 
     renderer.setAnimationLoop(() => {
+        if (paused) return;
         timer.update();
         const dt = Math.min(Math.max(timer.getDelta(), 0.001), 0.1);
         elapsed += dt;
@@ -1552,6 +1562,7 @@ export function createArenaScene(canvas, { onFloorClick, onDangerCellShiftClick 
         setHeatmapVisible,
         setFollowMode,
         setQualityMode,
+        setPaused,
         recenter30: () => snapTo30Camera(renderPose.x, renderPose.z),
         highlightCell,
         getCameraElevationDeg,

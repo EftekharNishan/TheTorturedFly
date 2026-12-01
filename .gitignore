@@ -1,4 +1,4 @@
-﻿build/
+build/
 *.class
 *.log
 __pycache__/

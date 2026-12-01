@@ -682,23 +682,15 @@ function buildBristleClusters(materials, disposables) {
 }
 
 /**
- * Creates a custom, ultra-lightweight (~2,200 tris), high-detail rigged Green Bottle Fly
- * (Lucilia sericata) with metallic iridescent blue-green carapace, ruby faceted compound eyes
- * framed in silver-grey sutures, golden-rooted finely veined wings, bristled dark 6-leg IK rig,
- * anxious idle breathing, foreleg grooming, and aerodynamic flight physics.
+ * Builds the standalone Green Bottle Fly (Lucilia sericata) body hierarchy, PBR materials,
+ * veined translucent wings, bristle clusters, and 6 articulated legs so both the main arena
+ * and isolated bonus modes share the exact same anatomical model with zero code duplication.
  */
-export function createFlyRig(scene, _gltfLoader = null) {
-    const disposables = [];
+export function createFlyAssembly(disposables) {
     const track = (x) => { disposables.push(x); return x; };
-
-    const root = new THREE.Group();
-    root.name = 'FlyRoot';
-    scene.add(root);
 
     const bodyPivot = new THREE.Group();
     bodyPivot.name = 'FlyBodyPivot';
-    bodyPivot.scale.setScalar(FLY_WORLD_SCALE);
-    root.add(bodyPivot);
 
     const thoraxGroup = new THREE.Group();
     thoraxGroup.name = 'ThoraxCore';
@@ -790,7 +782,6 @@ export function createFlyRig(scene, _gltfLoader = null) {
         }))
     };
 
-    // Assemble watertight head, thorax, scutellum, abdomen & bristle clusters
     const headParts = buildBottleFlyHead(materials, disposables);
     headJoint.add(headParts.headGroup);
 
@@ -804,7 +795,6 @@ export function createFlyRig(scene, _gltfLoader = null) {
     thoraxGroup.add(bristles.thoraxBristles);
     abdomenJoint.add(bristles.abdomenBristles);
 
-    // Golden-rooted, finely veined translucent blowfly wings + subtle motion-blur fans
     const wingTex = track(createBottleFlyWingTexture());
     const wingMat = track(new THREE.MeshPhysicalMaterial({
         map: wingTex,
@@ -857,7 +847,6 @@ export function createFlyRig(scene, _gltfLoader = null) {
     rightWingPivot.add(rightWingBlur);
     thoraxGroup.add(rightWingPivot);
 
-    // 6 Articulated dark bristled blowfly legs with grounded stance & streamlined flight tuck
     const legSpecs = [
         {
             id: 'FL', pair: 'FRONT', side: -1,
@@ -909,6 +898,44 @@ export function createFlyRig(scene, _gltfLoader = null) {
         return leg;
     });
 
+    return {
+        bodyPivot,
+        thoraxGroup,
+        headJoint,
+        abdomenJoint,
+        leftWingPivot,
+        rightWingPivot,
+        leftWingBlur,
+        rightWingBlur,
+        leftBlurMat,
+        rightBlurMat,
+        antennaL: headParts.antennaL,
+        antennaR: headParts.antennaR,
+        proboscisPivot: headParts.proboscisPivot,
+        legs,
+        materials
+    };
+}
+
+/**
+ * Creates a custom, ultra-lightweight (~2,200 tris), high-detail rigged Green Bottle Fly
+ * (Lucilia sericata) with metallic iridescent blue-green carapace, ruby faceted compound eyes
+ * framed in silver-grey sutures, golden-rooted finely veined wings, bristled dark 6-leg IK rig,
+ * anxious idle breathing, foreleg grooming, and aerodynamic flight physics.
+ */
+export function createFlyRig(scene, _gltfLoader = null) {
+    const disposables = [];
+    const track = (x) => { disposables.push(x); return x; };
+
+    const root = new THREE.Group();
+    root.name = 'FlyRoot';
+    scene.add(root);
+
+    const assembly = createFlyAssembly(disposables);
+    const { bodyPivot } = assembly;
+    bodyPivot.scale.setScalar(FLY_WORLD_SCALE);
+    root.add(bodyPivot);
+
     // Dynamic altitude-coupled contact-shadow decal underneath the fly
     const shadowCanvas = document.createElement('canvas');
     shadowCanvas.width = 128;
@@ -954,19 +981,19 @@ export function createFlyRig(scene, _gltfLoader = null) {
         root,
         bodyPivot,
         bodyScale: FLY_WORLD_SCALE,
-        thoraxGroup,
-        headJoint,
-        abdomenJoint,
-        leftWingPivot,
-        rightWingPivot,
-        leftWingBlur,
-        rightWingBlur,
-        leftBlurMat,
-        rightBlurMat,
-        antennaL: headParts.antennaL,
-        antennaR: headParts.antennaR,
-        proboscisPivot: headParts.proboscisPivot,
-        legs
+        thoraxGroup: assembly.thoraxGroup,
+        headJoint: assembly.headJoint,
+        abdomenJoint: assembly.abdomenJoint,
+        leftWingPivot: assembly.leftWingPivot,
+        rightWingPivot: assembly.rightWingPivot,
+        leftWingBlur: assembly.leftWingBlur,
+        rightWingBlur: assembly.rightWingBlur,
+        leftBlurMat: assembly.leftBlurMat,
+        rightBlurMat: assembly.rightBlurMat,
+        antennaL: assembly.antennaL,
+        antennaR: assembly.antennaR,
+        proboscisPivot: assembly.proboscisPivot,
+        legs: assembly.legs
     };
     const physics = createFlyPhysicsController(rigHandle);
 
